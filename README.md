@@ -85,7 +85,7 @@ directory.
 | `pool-filter` | Filter pools by volume, liquidity, txns, price change | `dexpaprika-cli pool-filter ethereum --price-change-24h-max -20` |
 | `pool` | Pool details | `dexpaprika-cli pool ethereum 0x88e6...` |
 | `dex-pools` | Pools on a specific DEX | `dexpaprika-cli dex-pools ethereum uniswap_v3 --limit 5` |
-| `transactions` | Recent pool transactions | `dexpaprika-cli transactions ethereum 0x88e6...` |
+| `transactions` | Recent pool transactions (Dev or Pro plan) | `dexpaprika-cli transactions ethereum 0x88e6...` |
 | `pool-ohlcv` | Pool OHLCV data | `dexpaprika-cli pool-ohlcv ethereum 0x88e6... --start -24h --interval 1h` |
 | `pool-indicator` | Technical indicator for a pool (rsi, ema, macd, bbands, vwap) | `dexpaprika-cli pool-indicator ethereum 0x88e6... --indicator rsi --interval 1h` |
 | `token` | Token details | `dexpaprika-cli token ethereum 0xc02a...` |
