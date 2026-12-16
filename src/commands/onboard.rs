@@ -41,6 +41,8 @@ pub fn execute() -> Result<()> {
     println!("    Docs:      https://docs.dexpaprika.com");
     println!("    GitHub:    https://github.com/coinpaprika/dexpaprika-cli");
     println!();
+    println!("  If the CLI saves you time, a star on GitHub helps other developers find it.");
+    println!();
 
     Ok(())
 }
