@@ -120,8 +120,9 @@ dexpaprika-cli dex-pools ethereum uniswap_v3 --limit 5 --cursor eyJjaGFpbiI6ImV0
 Results are cursor-paginated, so there is no `--page` flag on this command. The table prints
 `next_cursor` when more results are available; feed it back through `--cursor`.
 
-Paging past the first page needs an API key; a free key pages without limit. Without one, the
-`next_cursor` line above says so. Set one with `dexpaprika-cli config set-key` (it prompts for the
+Paging past the first page needs an API key; a free key reads 5 pages per search, and Dev, Pro
+and Enterprise read every page. Without a key, the `next_cursor` line above says so. Keep the other
+flags the same from page to page, because a cursor only works with the query that issued it. Set one with `dexpaprika-cli config set-key` (it prompts for the
 key) or the `DEXPAPRIKA_API_KEY` environment variable.
 
 ## Price change windows

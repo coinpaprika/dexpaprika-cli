@@ -257,9 +257,9 @@ fn plan_gate_hint(status: StatusCode, body: &str) -> Option<String> {
 /// (`/networks/{network}/pools/search`, `/pools/search`,
 /// `/networks/{network}/tokens/search`, `/tokens/search`) telling a keyless
 /// caller that paging past the first page needs a key. That case gets its own
-/// wording naming paging specifically, since "needs at least the free plan" on
-/// its own reads oddly for something any free key already covers in full; every
-/// other combination falls through to the generic hint below.
+/// wording naming paging specifically. A free key past page 5 gets the same
+/// error with `required_tier` "dev"; that one, like every other combination,
+/// falls through to the generic hint below.
 fn plan_required_hint(status: StatusCode, body: &str) -> Option<String> {
     let value: serde_json::Value = serde_json::from_str(body).ok()?;
     if value.get("error")?.as_str()? != "plan_required" {
@@ -275,7 +275,7 @@ fn plan_required_hint(status: StatusCode, body: &str) -> Option<String> {
     if required_tier == Some("free") && param == Some("cursor") {
         return Some(format!(
             "{message} ({status}). Paging past the first page needs an API key; a free key \
-             pages without limit. Get one at https://console.dexpaprika.com, then run \
+             reads 5 pages per search. Get one at https://console.dexpaprika.com, then run \
              `dexpaprika-cli config set-key` (it prompts for the key) or set DEXPAPRIKA_API_KEY."
         ));
     }
@@ -548,11 +548,11 @@ mod tests {
 
     #[test]
     fn plan_required_hint_cursor_param_without_free_tier_falls_through_to_generic() {
-        // A different endpoint could in principle answer plan_required with
-        // param "cursor" while gating on a higher tier; that is not the paging
-        // case this CLI knows about, so it must not pick up the paging wording.
-        let body = r#"{"error":"plan_required","required_tier":"dev","param":"cursor","message":"needs a higher plan"}"#;
+        // Page 6 on a free key, as the API has answered it since 2026-12-16. The
+        // caller has a key, so the hint must name the plan and not ask for a key.
+        let body = r#"{"error":"plan_required","tier":"free","required_tier":"dev","param":"cursor","message":"Free keys are limited to 5 search pages. Upgrade to keep paging: https://dexpaprika.com/api/pricing"}"#;
         let hint = plan_required_hint(StatusCode::FORBIDDEN, body).expect("expected a hint");
+        assert!(hint.contains("limited to 5 search pages"));
         assert!(!hint.contains("Paging past the first page"));
         assert!(hint.contains("dev plan"));
     }

@@ -205,7 +205,7 @@ pub fn print_search_more_results_hint(
     print_more_results_hint(has_next_page, next_cursor);
     if has_next_page == Some(true) && !has_key {
         println!(
-            "  Paging needs an API key (a free key pages without limit). Get one at \
+            "  Paging needs an API key (a free key reads 5 pages per search). Get one at \
              https://console.dexpaprika.com, then run `dexpaprika-cli config set-key`."
         );
     }
