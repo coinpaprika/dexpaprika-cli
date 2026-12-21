@@ -23,6 +23,7 @@ use std::process::ExitCode;
                    Quick start:  dexpaprika-cli onboard\n\
                    API docs:     https://api.dexpaprika.com\n\
                    Docs:         https://docs.dexpaprika.com\n\
+                   GitHub:       https://github.com/coinpaprika/dexpaprika-cli\n\
                    Enterprise:   support@coinpaprika.com"
 )]
 pub(crate) struct Cli {
