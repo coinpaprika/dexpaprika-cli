@@ -15,8 +15,16 @@ pub struct RawStreamEvent {
     #[serde(rename = "price")]
     pub price_usd: String,
     pub timestamp: i64,
-    #[serde(rename = "timestamp_price")]
-    pub price_timestamp: i64,
+    /// Block time of the newest swap or reserve update behind the price.
+    #[serde(default)]
+    pub block_timestamp: Option<i64>,
+    /// When the price was computed. The server has sent this as
+    /// `timestamp_price` and now sends the deprecated `token_price`. Every time
+    /// field but `timestamp` is optional, so dropping one cannot stop the stream.
+    #[serde(default)]
+    pub timestamp_price: Option<i64>,
+    #[serde(default)]
+    pub token_price: Option<i64>,
 }
 
 /// CLI-facing event with readable field names.
@@ -26,7 +34,10 @@ pub struct StreamEvent {
     pub chain: String,
     pub price_usd: String,
     pub timestamp: i64,
-    pub price_timestamp: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub block_timestamp: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub price_timestamp: Option<i64>,
 }
 
 impl From<RawStreamEvent> for StreamEvent {
@@ -36,7 +47,8 @@ impl From<RawStreamEvent> for StreamEvent {
             chain: raw.chain,
             price_usd: raw.price_usd,
             timestamp: raw.timestamp,
-            price_timestamp: raw.price_timestamp,
+            block_timestamp: raw.block_timestamp,
+            price_timestamp: raw.timestamp_price.or(raw.token_price),
         }
     }
 }
@@ -304,6 +316,32 @@ mod tests {
         url.query_pairs()
             .map(|(k, v)| (k.into_owned(), v.into_owned()))
             .collect()
+    }
+
+    /// Captured from `/sse/prices` on 2026-12-21.
+    const LIVE_EVENT: &str = r#"{"address":"0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2","chain":"ethereum","price":"1483.610381877589","timestamp":1797891964,"block_timestamp":1797891959,"token_price":1797891964}"#;
+
+    #[test]
+    fn the_live_price_event_parses() {
+        let event = StreamEvent::from(serde_json::from_str::<RawStreamEvent>(LIVE_EVENT).unwrap());
+        assert_eq!(event.price_usd, "1483.610381877589");
+        assert_eq!(event.block_timestamp, Some(1_797_891_959));
+        assert_eq!(event.price_timestamp, Some(1_797_891_964));
+    }
+
+    #[test]
+    fn a_price_event_needs_no_time_field_but_timestamp() {
+        // The older shape, and the one left once `token_price` is gone.
+        let old =
+            r#"{"address":"0xa","chain":"ethereum","price":"1","timestamp":2,"timestamp_price":1}"#;
+        let next = r#"{"address":"0xa","chain":"ethereum","price":"1","timestamp":2}"#;
+        let old = StreamEvent::from(serde_json::from_str::<RawStreamEvent>(old).unwrap());
+        assert_eq!(old.price_timestamp, Some(1));
+        let next = StreamEvent::from(serde_json::from_str::<RawStreamEvent>(next).unwrap());
+        assert_eq!(
+            serde_json::to_string(&next).unwrap(),
+            r#"{"address":"0xa","chain":"ethereum","price_usd":"1","timestamp":2}"#
+        );
     }
 
     #[test]

@@ -608,7 +608,8 @@ enum Commands {
         chain           Network/chain ID\n  \
         price_usd       Current price in USD\n  \
         timestamp       Event timestamp (unix)\n  \
-        price_timestamp Price calculation timestamp (unix)")]
+        block_timestamp Block time of the newest swap behind the price (unix)\n  \
+        price_timestamp Price calculation timestamp (unix, deprecated)")]
     Stream {
         /// Network ID (for single-token stream)
         network: Option<String>,

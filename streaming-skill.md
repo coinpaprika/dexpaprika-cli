@@ -159,7 +159,7 @@ Body: JSON array of `{"chain", "address", "method": "pool_reserves"|"token_reser
 
 | Event | Where | Payload shape |
 |---|---|---|
-| `token_price` | prices feed | `{address, chain, price, timestamp, timestamp_price, token_price}` |
+| `token_price` | prices feed | `{address, chain, price, timestamp, block_timestamp, token_price}` (`token_price` is deprecated, use `block_timestamp`) |
 | `pool_reserves` | reserves feed | `{chain, pool_id, block, previous_block, tokens[], total_reserve_usd, total_delta_usd, timestamp, block_timestamp}` |
 | `token_reserves` | reserves feed | `{chain, token_id, reserve, delta, block, price_usd, reserve_usd, delta_usd, updated_at, timestamp}` |
 | `ping` | both | `{"time": <unix>}` (every ~15s) |
@@ -173,7 +173,7 @@ Body: JSON array of `{"chain", "address", "method": "pool_reserves"|"token_reser
   "chain": "ethereum",
   "price": "2145.78",
   "timestamp": 1779110450,
-  "timestamp_price": 1779110449,
+  "block_timestamp": 1779110447,
   "token_price": 1779110449
 }
 ```
