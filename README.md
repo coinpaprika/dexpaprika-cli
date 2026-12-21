@@ -5,6 +5,8 @@
 DEX data from your terminal. Pools, tokens, on-chain trades across 35 chains.
 Free tier: no API key, no credit card, just start querying.
 
+![Terminal recording: dexpaprika-cli lists the top five pools on Base, then streams five live WETH prices on Ethereum](https://raw.githubusercontent.com/coinpaprika/dexpaprika-cli/main/assets/demo.gif)
+
 ## Quick start
 
 ```bash

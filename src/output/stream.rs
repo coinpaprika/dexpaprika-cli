@@ -36,7 +36,8 @@ mod tests {
             chain: "eth\u{1b}[2J\u{1b}]0;FAKE\u{7}".into(),
             price_usd: "1\n2026-01-01 00:00:00  ethereum  0xfake  $0.01".into(),
             timestamp: 1_700_000_000,
-            price_timestamp: 1_700_000_000,
+            block_timestamp: Some(1_700_000_000),
+            price_timestamp: Some(1_700_000_000),
         };
         let line = stream_line(&event);
         assert!(!line.contains('\u{1b}'), "{line:?}");
