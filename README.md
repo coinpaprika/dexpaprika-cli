@@ -299,6 +299,15 @@ In `dexpaprika-cli shell`, the key and the host are fixed when the shell starts
 carries `--api-key`, `--api-key-file` or `--base-url` is ignored. Whenever a key is about to go to
 a host outside dexpaprika.com, the CLI prints a warning first.
 
+## Use it from Codex
+
+The [CoinPaprika Skills plugin](https://github.com/coinpaprika/skills) gives Codex the full command reference for this CLI:
+
+```bash
+codex plugin marketplace add coinpaprika/skills
+codex plugin add coinpaprika-skills@coinpaprika
+```
+
 ## Links
 
 - API docs: https://api.dexpaprika.com
